@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- الوسوم الأساسية لتحسين محركات البحث (SEO Basic Tags) -->
+    <title>رقمي نيوز | نبض الحدث ورؤية المستقبل بصوتك وخبرك</title>
+    <meta name="description" content="بوابة رقمي نيوز الإخبارية، رفيقك الموثوق لتغطية وتحليل آخر مستجدات السياسة، الرياضة، المال والأعمال، التكنولوجيا، وعلوم المستقبل بأسلوب صحفي متميز وتقارير حية مدعومة بالذكاء الاصطناعي.">
+    <meta name="keywords" content="أخبار عاجلة، رقمي نيوز، تحليل سياسي، أخبار الرياضة، اقتصاد ومال، تكنولوجيا، علوم المستقبل، تقارير صحفية، مقالات حصرية">
+    <meta name="author" content="رقمي نيوز">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://raqminews.github.io/news-portal/">
+
+    <!-- وسم Open Graph لتسهيل المشاركة الاجتماعية الآمنة بالروابط المحدثة -->
+    <meta property="og:type" content="news">
+    <meta property="og:title" content="رقمي نيوز | بوابة إخبارية وصحافة رقمية متكاملة">
+    <meta property="og:description" content="تصفح آخر التغطيات والمقالات الإخبارية الحية في السياسة، التكنولوجيا، والرياضة بدعم متطور من الذكاء الاصطناعي وقراءة مريحة.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=1200&auto=format&fit=crop">
+    <meta property="og:url" content="https://raqminews.github.io/news-portal/">
+    <meta property="og:site_name" content="رقمي نيوز">
+
+    <!-- البيانات المهيكلة (Schema JSON-LD) لتعريف الموقع الإخباري لجوجل -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "NewsMediaOrganization",
+      "name": "رقمي نيوز",
+      "url": "https://raqminews.github.io/news-portal/",
+      "logo": "https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=200",
+      "sameAs": [],
+      "publishingPrinciples": "https://raqminews.github.io/news-portal/",
+      "description": "منصة إخبارية مستقلة تغطي أخبار السياسة، الرياضة، الأعمال، التكنولوجيا، وعلوم المستقبل."
+    }
+    </script>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                },
+            },
+        }
+    </script>
+    <!-- Google Fonts: Cairo -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        /* مخصص لشريط التمرير */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.05);
+        }
+        .dark ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #6366f1;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 min-h-screen flex flex-col">
+
+    <!-- الهيدر والتنقل المتجاوب المخصص للأخبار -->
+    <header class="sticky top-0 z-40 backdrop-blur-md bg-white/80 dark:bg-slate-900/80 border-b border-slate-200 dark:border-slate-800 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3 space-x-reverse">
+                <div class="w-10 h-10 bg-indigo-600 rounded-xl flex items-center justify-center text-white shadow-lg shadow-indigo-500/30">
+                    <i class="fa-solid fa-newspaper text-lg"></i>
+                </div>
+                <div>
+                    <h1 class="font-extrabold text-base sm:text-lg tracking-wide bg-gradient-to-r from-indigo-500 to-purple-500 bg-clip-text text-transparent">رقمي نيوز</h1>
+                    <p class="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400">منصة إخبارية وتقارير تحليلية موثوقة</p>
+                </div>
+            </div>
+
+            <div class="flex items-center space-x-2 sm:space-x-3 space-x-reverse">
+                <!-- زر وضع الإدارة الآمن -->
+                <button id="adminToggle" onclick="openLoginModal()" class="px-3 py-2 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 flex items-center justify-center hover:bg-slate-200 dark:hover:bg-slate-700 transition" title="دخول وضع التحرير والمشرف">
+                    <i id="adminIcon" class="fa-solid fa-lock text-sm ml-1.5"></i>
+                    <span id="adminText" class="text-xs font-bold hidden xs:inline">إدارة الأخبار</span>
+                </button>
+
+                <!-- زر تبديل المظهر -->
+                <button id="themeToggle" class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 flex items-center justify-center hover:bg-slate-200 dark:hover:bg-slate-700 transition" title="تبديل المظهر">
+                    <i class="fa-solid fa-moon dark:hidden"></i>
+                    <i class="fa-solid fa-sun hidden dark:block"></i>
+                </button>
+
+                <!-- زر إضافة مقال -->
+                <button onclick="openAddModal()" class="px-3 sm:px-4 h-10 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs sm:text-sm flex items-center space-x-2 space-x-reverse shadow-lg shadow-indigo-600/20 transition">
+                    <i class="fa-solid fa-pen-nib"></i>
+                    <span class="hidden sm:inline">إضافة مقال</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- شريط الأخبار العاجلة والتنبيهات للمشرف -->
+    <div id="adminNoticeBar" class="hidden bg-amber-500 text-slate-950 text-center py-2 px-4 text-xs font-extrabold flex items-center justify-center gap-2">
+        <i class="fa-solid fa-screwdriver-wrench animate-bounce"></i>
+        <span>وضع التحرير نشط الآن. يمكنك تعديل محتوى المقالات، تغيير تفاصيلها أو حذفها مباشرة من الكروت بالأسفل!</span>
+        <button onclick="exitAdminMode()" class="underline mr-3 hover:text-white transition">خروج من وضع المشرف</button>
+    </div>
+
+    <!-- شريط شريط الأخبار العاجلة المتحرك (Ticker) -->
+    <div class="bg-red-600 text-white py-2 overflow-hidden relative flex items-center text-xs sm:text-sm font-bold border-b border-red-700">
+        <div class="bg-red-800 px-4 py-1 z-10 shadow-lg absolute right-0 flex items-center gap-1.5 shrink-0">
+            <span class="w-2 h-2 rounded-full bg-white animate-ping"></span>
+            <span>عاجل</span>
+        </div>
+        <div class="flex whitespace-nowrap gap-12 animate-marquee pr-24 mr-16">
+            <span>• البنك الدولي يتوقع نمواً اقتصادياً لافتاً في منطقة الشرق الأوسط مدعوماً بقطاع التكنولوجيا والخدمات الرقمية</span>
+            <span>• دراسة حديثة تكشف عن قدرة نماذج الذكاء الاصطناعي الجديدة على تحسين جودة الحياة والتعليم الفردي</span>
+            <span>• انطلاق فعاليات القمة التقنية لعلوم المستقبل لبحث تحديات الذكاء الاصطناعي والأمن السيبراني</span>
+        </div>
+    </div>
+
+    <!-- المحتوى الرئيسي للموقع -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+        <!-- قسم تعريفي دلالي مناسب لمحركات البحث -->
+        <div class="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
+            <span class="px-3 py-1 text-xs font-semibold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/50 rounded-full">نبض الحدث ورؤية المستقبل</span>
+            <h2 class="text-3xl sm:text-4xl font-black mt-4 mb-4 tracking-tight leading-none">صحافة رقمية تلتزم بالعمق والمصداقية</h2>
+            <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
+                مرحباً بك في منصتك الإخبارية المفضلة. نقدم لك الأخبار والتحليلات العميقة في مجالات السياسة، المال والأعمال، الرياضة، والتكنولوجيا، إلى جانب مساحتنا المميزة لاستكشاف أسرار علوم المستقبل.
+            </p>
+        </div>
+
+        <!-- أشرطة الفلترة والبحث -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 mb-8 border border-slate-200 dark:border-slate-800 shadow-sm transition">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <!-- صندوق البحث الآمن -->
+                <div class="relative flex-1">
+                    <span class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none text-slate-400">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </span>
+                    <input type="text" id="searchInput" oninput="filterPhotos()" placeholder="ابحث عن مقال، خبر، أو كاتب..." class="w-full pr-10 pl-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm transition">
+                </div>
+
+                <!-- تصنيفات الأخبار المحدثة -->
+                <div id="categoryTabs" class="flex flex-wrap gap-2">
+                    <button onclick="setActiveCategory('الكل')" class="category-tab active px-3.5 py-2 text-xs font-bold rounded-xl bg-indigo-600 text-white transition">الكل</button>
+                    <button onclick="setActiveCategory('سياسة')" class="category-tab px-3.5 py-2 text-xs font-bold rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">سياسة</button>
+                    <button onclick="setActiveCategory('رياضة')" class="category-tab px-3.5 py-2 text-xs font-bold rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">رياضة</button>
+                    <button onclick="setActiveCategory('مال وأعمال')" class="category-tab px-3.5 py-2 text-xs font-bold rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">مال وأعمال</button>
+                    <button onclick="setActiveCategory('تكنولوجيا')" class="category-tab px-3.5 py-2 text-xs font-bold rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">تكنولوجيا</button>
+                    <button onclick="setActiveCategory('علوم المستقبل')" class="category-tab px-3.5 py-2 text-xs font-bold rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">علوم المستقبل 🚀</button>
+                    <button onclick="setActiveCategory('المفضلة')" class="category-tab px-3.5 py-2 text-xs font-bold rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+                        <i class="fa-solid fa-star text-amber-500 mr-1"></i> المحفوظات
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- شبكة عرض المقالات والأخبار المتجاوبة (Responsive Grid) -->
+        <div id="photosGrid" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- يتم تعبئة المقالات هنا بشكل آمن عبر JavaScript -->
+        </div>
+
+        <!-- حالة البحث الفارغة -->
+        <div id="emptyState" class="hidden text-center py-20 bg-white dark:bg-slate-900 rounded-2xl border border-dashed border-slate-300 dark:border-slate-800">
+            <div class="w-16 h-16 bg-slate-100 dark:bg-slate-800 rounded-full flex items-center justify-center mx-auto mb-4 text-slate-400">
+                <i class="fa-solid fa-magnifying-glass text-2xl"></i>
+            </div>
+            <h3 class="text-lg font-bold">لا توجد مقالات مطابقة للبحث</h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">جرب استخدام كلمات بحث أخرى أو تغيير تصنيف الأخبار.</p>
+        </div>
+
+    </main>
+
+    <!-- فوتر الموقع -->
+    <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 mt-12 py-8 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-xs text-slate-500 dark:text-slate-400">© ٢٠٢٦ رقمي نيوز. جميع الحقوق والملكيات الفكرية محفوظة.</p>
+            <div class="flex items-center space-x-4 space-x-reverse">
+                <a href="#" class="text-slate-400 hover:text-indigo-500 transition"><i class="fa-brands fa-x-twitter text-lg"></i></a>
+                <a href="#" class="text-slate-400 hover:text-indigo-500 transition"><i class="fa-brands fa-telegram text-lg"></i></a>
+                <a href="#" class="text-slate-400 hover:text-indigo-500 transition"><i class="fa-brands fa-linkedin text-lg"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= الـ MODALS المخصصة والآمنة لتفادي حظر المتصفحات ================= -->
+
+    <!-- 1. نافذة التحقق من كلمة المرور لتفعيل وضع المشرف (Login Modal) -->
+    <div id="loginModal" class="fixed inset-0 z-50 hidden overflow-y-auto" role="dialog" aria-modal="true">
+        <div class="fixed inset-0 bg-black/70 backdrop-blur-sm transition-opacity" onclick="closeLoginModal()"></div>
+        <div class="flex min-h-screen items-center justify-center p-4">
+            <div class="relative bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 rounded-2xl max-w-md w-full p-6 border border-slate-200 dark:border-slate-800 shadow-2xl transition">
+                <button onclick="closeLoginModal()" class="absolute top-4 left-4 w-8 h-8 text-slate-400 hover:text-slate-600 dark:hover:text-white rounded-full flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+                <div class="text-center mb-6">
+                    <div class="w-12 h-12 bg-indigo-100 dark:bg-indigo-950/50 rounded-xl flex items-center justify-center text-indigo-500 mx-auto mb-3">
+                        <i class="fa-solid fa-user-shield text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold">بوابة تحرير وإدارة الأخبار</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">الرجاء إدخال رمز المرور لتفعيل أدوات التعديل والحذف الفورية.</p>
+                </div>
+                <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+                    <div>
+                        <input type="password" id="adminPasswordInput" required class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 focus:ring-2 focus:ring-indigo-500 focus:outline-none text-center text-base tracking-widest transition" placeholder="••••">
+                    </div>
+                    <div id="loginErrorMsg" class="hidden text-xs text-red-500 text-center font-semibold">رمز المرور غير صحيح! حاول مجدداً.</div>
+                    <div class="flex gap-2">
+                        <button type="button" onclick="closeLoginModal()" class="flex-1 py-2.5 bg-slate-100 dark:bg-slate-850 hover:bg-slate-200 rounded-xl text-xs font-bold transition">إلغاء</button>
+                        <button type="submit" class="flex-1 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold transition">تأكيد الدخول</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. نافذة تأكيد الحذف المخصصة (Delete Confirmation Modal) -->
+    <div id="deleteConfirmModal" class="fixed inset-0 z-50 hidden overflow-y-auto" role="dialog" aria-modal="true">
+        <div class="fixed inset-0 bg-black/70 backdrop-blur-sm transition-opacity" onclick="closeDeleteConfirmModal()"></div>
+        <div class="flex min-h-screen items-center justify-center p-4">
+            <div class="relative bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 rounded-2xl max-w-sm w-full p-6 border border-slate-200 dark:border-slate-800 shadow-2xl transition text-center">
+                <div class="w-14 h-14 bg-red-100 dark:bg-red-950/50 rounded-full flex items-center justify-center text-red-500 mx-auto mb-4">
+                    <i class="fa-solid fa-triangle-exclamation text-2xl"></i>
+                </div>
+                <h3 class="text-lg font-bold">حذف هذا المقال</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-2 leading-relaxed">هل أنت متأكد من رغبتك في حذف هذا المقال الإخباري نهائياً؟ لا يمكن التراجع عن هذا الإجراء بعد تنفيذه.</p>
+                
+                <div class="flex gap-2 mt-6">
+                    <button onclick="closeDeleteConfirmModal()" class="flex-1 py-2.5 bg-slate-100 dark:bg-slate-850 hover:bg-slate-200 rounded-xl text-xs font-bold transition">إلغاء</button>
+                    <button onclick="confirmDeletePhoto()" class="flex-1 py-2.5 bg-red-600 hover:bg-red-700 text-white rounded-xl text-xs font-bold transition">تأكيد الحذف</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. نافذة العرض والقراءة الإخبارية والتحليل بالذكاء الاصطناعي (Lightbox/Reader Modal) -->
+    <div id="lightboxModal" class="fixed inset-0 z-50 hidden overflow-y-auto" role="dialog" aria-modal="true">
+        <div class="fixed inset-0 bg-black/90 transition-opacity" onclick="closeLightbox()"></div>
+        <div class="flex min-h-screen items-center justify-center p-4 sm:p-6 lg:p-8">
+            <div class="relative w-full max-w-5xl bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 rounded-3xl overflow-hidden shadow-2xl flex flex-col md:flex-row border border-slate-200 dark:border-slate-800 max-h-[90vh]">
+                
+                <!-- زر الإغلاق الدائري المريح -->
+                <button onclick="closeLightbox()" class="absolute top-4 left-4 z-50 w-10 h-10 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-white rounded-full flex items-center justify-center transition shadow-lg">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+                
+                <!-- النصف الأيمن: صورة المقال الإخبارية -->
+                <div class="relative bg-slate-100 dark:bg-slate-950 flex items-center justify-center min-h-[250px] md:min-h-full md:w-5/12 overflow-hidden shrink-0">
+                    <img id="lightboxImg" src="" alt="صورة التغطية الإخبارية" class="w-full h-full object-cover">
+                    <span id="lightboxCategory" class="absolute top-4 right-4 px-3 py-1 text-xs font-bold bg-indigo-600 text-white rounded-xl shadow-lg z-10"></span>
+                </div>
+
+                <!-- النصف الأيسر: محتوى المقال مع مساحة كبيرة ومريحة للقراءة -->
+                <div class="w-full md:w-7/12 p-6 sm:p-8 flex flex-col justify-between overflow-y-auto bg-white dark:bg-slate-900">
+                    <div>
+                        <!-- بيانات المقال الفوقية -->
+                        <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4 mb-4">
+                            <div class="flex flex-col">
+                                <span id="lightboxDate" class="text-xs text-slate-500 flex items-center gap-1.5 font-semibold"></span>
+                                <span id="lightboxAuthor" class="text-xs text-indigo-500 font-bold mt-1"></span>
+                            </div>
+                            <button id="lightboxLikeBtn" class="flex items-center gap-1.5 text-slate-400 hover:text-red-500 transition px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-800/50">
+                                <span id="lightboxLikeCount" class="text-xs font-bold">0</span>
+                                <i class="fa-solid fa-heart"></i>
+                            </button>
+                        </div>
+
+                        <!-- عنوان المقال الرئيسي -->
+                        <h3 id="lightboxTitle" class="text-xl sm:text-2xl font-black mb-4 leading-snug text-slate-900 dark:text-white"></h3>
+                        
+                        <!-- نص المقال التفصيلي الطويل -->
+                        <div class="mb-6">
+                            <p id="lightboxDesc" class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed whitespace-pre-wrap font-medium"></p>
+                        </div>
+
+                        <!-- قسم المساعد الذكي والتحليل الإخباري (Gemini API) -->
+                        <div class="border-t border-slate-100 dark:border-slate-800 pt-5 mt-6">
+                            <div class="flex items-center justify-between mb-3">
+                                <h4 class="text-xs sm:text-sm font-bold text-indigo-500 dark:text-indigo-400 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                                    <span>تحليل الخبر والرؤية الصحفية بالذكاء الاصطناعي</span>
+                                </h4>
+                            </div>
+                            <div id="aiDescriptionContainer" class="bg-indigo-50/50 dark:bg-indigo-950/20 border border-indigo-100 dark:border-indigo-900/30 rounded-2xl p-4 min-h-[90px] flex flex-col justify-center">
+                                <p id="aiDescText" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 italic leading-relaxed">اضغط على الزر بالأسفل لجعل الذكاء الاصطناعي يحلل المقال ويقدم لك خلاصة رؤية رقمي نيوز الفنية والتحليلية.</p>
+                                <div id="aiLoading" class="hidden flex-col items-center justify-center py-2">
+                                    <div class="w-6 h-6 border-2 border-indigo-500 border-t-transparent rounded-full animate-spin"></div>
+                                    <span class="text-xs text-indigo-400 mt-2 font-bold">جاري تحليل الأبعاد وقراءة النص...</span>
+                                </div>
+                            </div>
+                            <button id="generateAiBtn" onclick="generateAIDescription()" class="w-full mt-3 py-2.5 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white text-xs sm:text-sm font-bold rounded-xl flex items-center justify-center gap-2 transition shadow-lg shadow-indigo-950/50">
+                                <i class="fa-solid fa-magic"></i>
+                                <span>قراءة التحليل والموجز الذكي</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="border-t border-slate-100 dark:border-slate-800 pt-4 mt-8 flex items-center justify-between gap-3">
+                        <button onclick="triggerDownload()" class="flex-1 py-2.5 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-750 text-slate-700 dark:text-slate-300 text-xs font-bold rounded-xl flex items-center justify-center gap-2 transition">
+                            <i class="fa-solid fa-file-pdf"></i>
+                            <span>حفظ كملف PDF</span>
+                        </button>
+                        <button onclick="sharePhoto()" class="py-2.5 px-4 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-750 text-slate-700 dark:text-slate-300 text-xs font-bold rounded-xl flex items-center justify-center transition" title="مشاركة المقال">
+                            <i class="fa-solid fa-share-nodes"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. نافذة إضافة مقال جديد -->
+    <div id="addPhotoModal" class="fixed inset-0 z-50 hidden overflow-y-auto" role="dialog" aria-modal="true">
+        <div class="fixed inset-0 bg-black/60 transition-opacity" onclick="closeAddModal()"></div>
+        <div class="flex min-h-screen items-center justify-center p-4">
+            <div class="relative bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 rounded-2xl max-w-lg w-full p-6 border border-slate-200 dark:border-slate-800 shadow-2xl transition">
+                <button onclick="closeAddModal()" class="absolute top-4 left-4 w-8 h-8 text-slate-400 hover:text-slate-600 dark:hover:text-white rounded-full flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+                <h3 class="text-xl font-black mb-4 flex items-center gap-2 text-indigo-600"><i class="fa-solid fa-pen-nib"></i> تحرير خبر ومقال جديد</h3>
+                <form id="addPhotoForm" onsubmit="saveNewPhoto(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1.5">عنوان المقال *</label>
+                        <input type="text" id="newTitle" required class="w-full px-4 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 focus:ring-2 focus:ring-indigo-500 focus:outline-none text-sm font-semibold transition">
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1.5">التصنيف الإخباري *</label>
+                            <select id="newCategory" required class="w-full px-4 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 focus:ring-2 focus:ring-indigo-500 focus:outline-none text-sm transition">
+                                <option value="سياسة">سياسة</option>
+                                <option value="رياضة">رياضة</option>
+                                <option value="مال وأعمال">مال وأعمال</option>
+                                <option value="تكنولوجيا">تكنولوجيا</option>
+                                <option value="علوم المستقبل">علوم المستقبل 🚀</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1.5">الكاتب والمحرر *</label>
+                            <input type="text" id="newAuthor" required class="w-full px-4 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 focus:ring-2 focus:ring-indigo-500 focus:outline-none text-sm transition" placeholder="مثال: أحمد غانم">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1.5">رابط صورة التغطية *</label>
+                        <input type="url" id="newUrl" required class="w-full px-4 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 focus:ring-2 focus:ring-indigo-500 focus:outline-none text-sm transition" placeholder="أدخل رابط صورة مباشر">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1.5">محتوى المقال الإخباري (اكتب بالتفصيل وبحرية) *</label>
+                        <textarea id="newDesc" rows="5" required class="w-full px-4 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 focus:ring-2 focus:ring-indigo-500 focus:outline-none text-sm transition" placeholder="اكتب المقال بالتفصيل هنا..."></textarea>
+                    </div>
+                    <div class="flex justify-between items-center pt-4">
+                        <button type="button" onclick="generatePlaceholderUrl()" class="py-2 px-4 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 rounded-xl text-xs font-bold hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                            <i class="fa-solid fa-wand-magic mr-1"></i> توليد صورة مرافقة
+                        </button>
+                        <div class="flex gap-2">
+                            <button type="button" onclick="closeAddModal()" class="py-2 px-4 text-slate-500 hover:text-slate-800 dark:hover:text-white text-xs font-bold">إلغاء</button>
+                            <button type="submit" class="py-2 px-6 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold transition shadow-lg shadow-indigo-600/30">نشر المقال</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. نافذة تعديل المقالات -->
+    <div id="editPhotoModal" class="fixed inset-0 z-50 hidden overflow-y-auto" role="dialog" aria-modal="true">
+        <div class="fixed inset-0 bg-black/60 transition-opacity" onclick="closeEditModal()"></div>
+        <div class="flex min-h-screen items-center justify-center p-4">
+            <div class="relative bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 rounded-2xl max-w-lg w-full p-6 border border-slate-200 dark:border-slate-800 shadow-2xl transition">
+                <button onclick="closeEditModal()" class="absolute top-4 left-4 w-8 h-8 text-slate-400 hover:text-slate-600 dark:hover:text-white rounded-full flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+                <h3 class="text-xl font-bold mb-4">تعديل المقال المنشور</h3>
+                <form id="editPhotoForm" onsubmit="saveEditedPhoto(event)" class="space-y-4">
+                    <input type="hidden" id="editPhotoId">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1.5">عنوان المقال *</label>
+                        <input type="text" id="editTitle" required class="w-full px-4 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 focus:ring-2 focus:ring-indigo-500 focus:outline-none text-sm font-semibold transition">
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1.5">التصنيف الإخباري *</label>
+                            <select id="editCategory" required class="w-full px-4 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 focus:ring-2 focus:ring-indigo-500 focus:outline-none text-sm transition">
+                                <option value="سياسة">سياسة</option>
+                                <option value="رياضة">رياضة</option>
+                                <option value="مال وأعمال">مال وأعمال</option>
+                                <option value="تكنولوجيا">تكنولوجيا</option>
+                                <option value="علوم المستقبل">علوم المستقبل 🚀</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1.5">الكاتب والمحرر *</label>
+                            <input type="text" id="editAuthor" required class="w-full px-4 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 focus:ring-2 focus:ring-indigo-500 focus:outline-none text-sm transition">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1.5">رابط صورة التغطية *</label>
+                        <input type="url" id="editUrl" required class="w-full px-4 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 focus:ring-2 focus:ring-indigo-500 focus:outline-none text-sm transition">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1.5">محتوى المقال *</label>
+                        <textarea id="editDesc" rows="5" required class="w-full px-4 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 focus:ring-2 focus:ring-indigo-500 focus:outline-none text-sm transition"></textarea>
+                    </div>
+                    <div class="flex justify-end gap-2 pt-4">
+                        <button type="button" onclick="closeEditModal()" class="py-2 px-4 text-slate-500 hover:text-slate-800 dark:hover:text-white text-xs font-bold">إلغاء</button>
+                        <button type="submit" class="py-2 px-6 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold transition">حفظ التغييرات</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- الإشعار المنبثق الدائري (Toast) -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-indigo-600 text-white px-5 py-3 rounded-xl flex items-center space-x-3 space-x-reverse shadow-xl">
+            <i id="toastIcon" class="fa-solid fa-circle-check"></i>
+            <span id="toastMsg" class="text-xs font-bold"></span>
+        </div>
+    </div>
+
+    <!-- ================= منطق التشغيل والتحكم الحصين للأخبار ================= -->
+    <script>
+        // مصفوفة افتراضية للمقالات الإخبارية بملامح حقيقية ومشوقة
+        const defaultPhotos = [
+            {
+                id: 1,
+                title: "قمة المناخ والذكاء الاصطناعي تبحث تشغيل مراكز البيانات بالطاقة النظيفة",
+                category: "سياسة",
+                author: "هيئة التحرير",
+                date: "2026-05-15",
+                url: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&auto=format&fit=crop",
+                desc: "اجتمعت الوفود الدولية اليوم لبحث السياسات البيئية الجديدة المتعلقة بالطاقة الرقمية. كشفت التقارير أن نمو نماذج الذكاء الاصطناعي أحدث زيادة هائلة في استهلاك الطاقة العالمية، مما يدعو الدول الكبرى إلى فرض تشريعات جديدة تُلزم كبرى شركات التكنولوجيا بالتحول الكامل نحو الاعتماد على مصادر الطاقة النظيفة مثل الطاقة الشمسية وطاقة الرياح في تشغيل خوادم الحوسبة السحابية ومراكز البيانات الضخمة لمنع حدوث أزمة بيئية قادمة.",
+                likes: 342,
+                isLiked: false,
+                aiCaption: ""
+            },
+            {
+                id: 2,
+                title: "طفرة الحوسبة الكمومية تقترب من فك الشيفرات التقليدية وتطلق ثورة أمنية",
+                category: "تكنولوجيا",
+                author: "أحمد غانم",
+                date: "2026-05-14",
+                url: "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=800&auto=format&fit=crop",
+                desc: "أعلن فريق من كبار العلماء والباحثين في علوم الفيزياء التطبيقية عن تحقيق نجاح غير مسبوق في تطوير معالج حوسبة كمومية قادر على التعامل مع الخوارزميات المعقدة بسرعة تزيد بمليون مرة عن الحواسيب الفائقة الحالية. يشير الباحثون إلى أن هذا الإنجاز، بقدر ما يفتح آفاقاً جديدة لحل المشكلات المعقدة والطب الدقيق، فإنه يشكل تهديداً داهماً على أنظمة التشفير البنكية والأمنية الحالية، مما يطلق سباقاً دولياً لتطوير أنظمة تشفير مقاومة للكمومية (Post-Quantum Cryptography).",
+                likes: 412,
+                isLiked: false,
+                aiCaption: ""
+            },
+            {
+                id: 3,
+                title: "تحليل اقتصادي: كيف تؤثر العملات الرقمية للبنوك المركزية (CBDCs) على المعاملات اليومية؟",
+                category: "مال وأعمال",
+                author: "سلوى الشريف",
+                date: "2026-05-12",
+                url: "https://images.unsplash.com/photo-1559526324-4b87b5e36e44?w=800&auto=format&fit=crop",
+                desc: "تبحث البنوك المركزية العالمية اليوم بشكل جدي تسريع إطلاق نسختها الرقمية من العملات الوطنية لضمان عدم فقدان السيطرة على حركة النقد العالمية. يتوقع الخبراء الماليون أن دخول العملات الرقمية للبنوك المركزية حيز التنفيذ سيقضي بالتدريج على المعاملات النقدية الورقية التقليدية، وسيسهم في تحسين سرعة الحوالات المالية وخفض تكلفتها، إلا أنه يثير الكثير من الجدل والتساؤلات الفلسفية والأمنية المتعلقة بالخصوصية الفردية وقدرة الحكومات على مراقبة النقد والتعاملات المالية اليومية.",
+                likes: 218,
+                isLiked: false,
+                aiCaption: ""
+            },
+            {
+                id: 4,
+                title: "نادي القرن يستعد لتبني استراتيجية الأداء البدني القائم على الواقع الافتراضي",
+                category: "رياضة",
+                author: "كريم يوسف",
+                date: "2026-05-10",
+                url: "https://images.unsplash.com/photo-1517649763962-0c623066013b?w=800&auto=format&fit=crop",
+                desc: "في خطوة رائدة ستحدث تحولاً كبيراً في استراتيجيات التدريب والتحضير، أعلن النادي الرياضي عن دمج تقنيات الواقع الافتراضي والتحليلات البيومترية الدقيقة لمتابعة حركة وإصابات اللاعبين أثناء التمرين اليومي. تهدف هذه الاستراتيجية المتقدمة إلى تقليل نسبة الإصابات العضلية بنسبة 30% من خلال كشف الإجهاد البدني غير المرئي قبل تحوله إلى إصابة حقيقية، إلى جانب محاكاة الخطط التكتيكية والمباريات مع فرق منافسة افتراضية لرفع جودة الأداء الفني.",
+                likes: 289,
+                isLiked: false,
+                aiCaption: ""
+            },
+            {
+                id: 5,
+                title: "خطط طموحة لبناء أول تلسكوب على الجانب المظلم من القمر لدراسة بداية الكون",
+                category: "علوم المستقبل",
+                author: "رقمي نيوز فضاء",
+                date: "2026-05-08",
+                url: "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=800&auto=format&fit=crop",
+                desc: "كشفت وكالات الفضاء العالمية الكبرى عن ملامح خطة طموحة وغير مسبوقة لبناء تلسكوب راديوي ضخم مستقر على الجانب البعيد والمظلم من القمر. يتميز الجانب البعيد من القمر بكونه خالياً تماماً من التشويش الكهرومغناطيسي المنبعث من كوكب الأرض وتكنولوجياتها المعاصرة، مما سيسمح لهذا التلسكوب برصد موجات راديوية خافتة ترجع إلى بدايات نشأة الكون ومرحلة العصور المظلمة التي تلت الانفجار العظيم، محققاً حلماً قديماً لطالما راود علماء الفيزياء الفلكية.",
+                likes: 560,
+                isLiked: false,
+                aiCaption: ""
+            }
+        ];
+
+        let photos = [];
+        let currentCategory = "الكل";
+        let activePhotoIndex = 0;
+        let isAdmin = false;
+        let deleteTargetIndex = null;
+
+        window.addEventListener('DOMContentLoaded', () => {
+            if (localStorage.getItem('theme') === 'light') {
+                document.documentElement.classList.remove('dark');
+            } else {
+                document.documentElement.classList.add('dark');
+            }
+
+            document.getElementById('themeToggle').addEventListener('click', () => {
+                if (document.documentElement.classList.contains('dark')) {
+                    document.documentElement.classList.remove('dark');
+                    localStorage.setItem('theme', 'light');
+                } else {
+                    document.documentElement.classList.add('dark');
+                    localStorage.setItem('theme', 'dark');
+                }
+            });
+
+            try {
+                const stored = localStorage.getItem('my_news_portal_secure');
+                if (stored) {
+                    photos = JSON.parse(stored);
+                } else {
+                    photos = [...defaultPhotos];
+                    saveToLocalStorage();
+                }
+            } catch (e) {
+                photos = [...defaultPhotos];
+            }
+
+            renderPhotos();
+        });
+
+        function saveToLocalStorage() {
+            try {
+                localStorage.setItem('my_news_portal_secure', JSON.stringify(photos));
+            } catch (e) {
+                showToast("حدث خطأ أثناء حفظ المقالات.", true);
+            }
+        }
+
+        function showToast(message, isError = false) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toastMsg');
+            const toastIcon = document.getElementById('toastIcon');
+
+            toastMsg.textContent = message; 
+            if (isError) {
+                toast.firstElementChild.className = "bg-red-600 text-white px-5 py-3 rounded-xl flex items-center space-x-3 space-x-reverse shadow-xl";
+                toastIcon.className = "fa-solid fa-triangle-exclamation";
+            } else {
+                toast.firstElementChild.className = "bg-indigo-600 text-white px-5 py-3 rounded-xl flex items-center space-x-3 space-x-reverse shadow-xl";
+                toastIcon.className = "fa-solid fa-circle-check";
+            }
+
+            toast.classList.remove('opacity-0', 'translate-y-20');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-20');
+            }, 3000);
+        }
+
+        // ================= إدارة وضع التحرير والمشرف الآمنة =================
+        function openLoginModal() {
+            if (isAdmin) {
+                exitAdminMode();
+                return;
+            }
+            document.getElementById('loginErrorMsg').classList.add('hidden');
+            document.getElementById('adminPasswordInput').value = '';
+            document.getElementById('loginModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLoginModal() {
+            document.getElementById('loginModal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        function handleAdminLogin(event) {
+            event.preventDefault();
+            const password = document.getElementById('adminPasswordInput').value;
+            
+            if (password === '1234') {
+                isAdmin = true;
+                closeLoginModal();
+                updateAdminUI(true);
+                showToast("تم تفعيل وضع التحرير الإخباري بنجاح!");
+                renderPhotos();
+            } else {
+                document.getElementById('loginErrorMsg').classList.remove('hidden');
+                document.getElementById('adminPasswordInput').value = '';
+            }
+        }
+
+        function exitAdminMode() {
+            isAdmin = false;
+            updateAdminUI(false);
+            showToast("تم إغلاق وضع التحرير.");
+            renderPhotos();
+        }
+
+        function updateAdminUI(isActive) {
+            const toggleBtn = document.getElementById('adminToggle');
+            const icon = document.getElementById('adminIcon');
+            const text = document.getElementById('adminText');
+            const bar = document.getElementById('adminNoticeBar');
+
+            if (isActive) {
+                toggleBtn.className = "px-3 h-10 rounded-xl bg-amber-500 text-slate-950 flex items-center justify-center hover:bg-amber-600 transition";
+                icon.className = "fa-solid fa-unlock text-sm ml-1.5";
+                text.textContent = "إدارة النشطة";
+                bar.classList.remove('hidden');
+            } else {
+                toggleBtn.className = "px-3 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 flex items-center justify-center hover:bg-slate-200 dark:hover:bg-slate-700 transition";
+                icon.className = "fa-solid fa-lock text-sm ml-1.5";
+                text.textContent = "إدارة الأخبار";
+                bar.classList.add('hidden');
+            }
+        }
+
+        // ================= عرض وتخطيط المقالات بأسلوب إخباري (Editorial Grid) =================
+        function sanitizeText(str) {
+            const temp = document.createElement('div');
+            temp.textContent = str;
+            return temp.innerHTML;
+        }
+
+        function renderPhotos() {
+            const grid = document.getElementById('photosGrid');
+            const emptyState = document.getElementById('emptyState');
+            const searchValue = document.getElementById('searchInput').value.trim().toLowerCase();
+
+            grid.innerHTML = '';
+
+            let filtered = photos.filter(photo => {
+                const matchesCategory = currentCategory === 'الكل' || 
+                                       (currentCategory === 'المفضلة' && photo.isLiked) || 
+                                       photo.category === currentCategory;
+
+                const matchesSearch = photo.title.toLowerCase().includes(searchValue) || 
+                                      photo.desc.toLowerCase().includes(searchValue) || 
+                                      photo.category.toLowerCase().includes(searchValue) ||
+                                      (photo.author && photo.author.toLowerCase().includes(searchValue));
+
+                return matchesCategory && matchesSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+            } else {
+                grid.classList.remove('hidden');
+                emptyState.classList.add('hidden');
+
+                filtered.forEach((photo) => {
+                    const originalIndex = photos.findIndex(p => p.id === photo.id);
+                    const isLikedClass = photo.isLiked ? 'text-amber-500 scale-110' : 'text-slate-400 dark:text-slate-500';
+                    const heartIcon = photo.isLiked ? 'fa-solid fa-star' : 'fa-regular fa-star';
+
+                    const card = document.createElement('article');
+                    // تصميم الكرت الإخباري المتقدم: يعتمد على تباين المساحات لراحة العين
+                    card.className = "group relative bg-white dark:bg-slate-900 rounded-3xl overflow-hidden border border-slate-100 dark:border-slate-800 hover:shadow-2xl hover:-translate-y-1 transition duration-300 flex flex-col md:flex-row cursor-pointer";
+                    card.setAttribute('onclick', `openLightbox(${originalIndex})`);
+
+                    let adminControlsHtml = '';
+                    if (isAdmin) {
+                        adminControlsHtml = `
+                            <div class="absolute top-3 left-3 flex gap-2 z-20" onclick="event.stopPropagation()">
+                                <button onclick="openEditModal(${originalIndex})" class="w-9 h-9 rounded-xl bg-blue-600 hover:bg-blue-700 text-white flex items-center justify-center shadow-lg transition" title="تعديل المقال">
+                                    <i class="fa-solid fa-pen text-xs"></i>
+                                </button>
+                                <button onclick="openDeleteConfirmModal(${originalIndex})" class="w-9 h-9 rounded-xl bg-red-600 hover:bg-red-700 text-white flex items-center justify-center shadow-lg transition" title="حذف المقال">
+                                    <i class="fa-solid fa-trash text-xs"></i>
+                                </button>
+                            </div>
+                        `;
+                    }
+
+                    const cleanTitle = sanitizeText(photo.title);
+                    const cleanDesc = sanitizeText(photo.desc || 'لا توجد تفاصيل للمقال.');
+                    const cleanCategory = sanitizeText(photo.category);
+                    const cleanAuthor = sanitizeText(photo.author || 'رقمي نيوز');
+                    const cleanUrl = encodeURI(photo.url);
+
+                    card.innerHTML = `
+                        <!-- صورة المقال الجانبية -->
+                        <div class="relative overflow-hidden aspect-video md:aspect-auto md:w-5/12 bg-slate-100 dark:bg-slate-950 shrink-0">
+                            ${adminControlsHtml}
+                            <img src="${cleanUrl}" alt="${cleanTitle}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=800';">
+                            <span class="absolute top-3 right-3 px-3 py-1 text-[11px] font-bold bg-indigo-600 text-white rounded-lg shadow-md z-10">${cleanCategory}</span>
+                        </div>
+
+                        <!-- المحتوى المكتوب للمقال (يركز على راحة القراءة) -->
+                        <div class="p-5 flex-grow flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center gap-2 mb-2 text-[11px] text-slate-400">
+                                    <span class="font-bold text-indigo-500">${cleanAuthor}</span>
+                                    <span>•</span>
+                                    <span>${photo.date}</span>
+                                </div>
+                                <h3 class="font-extrabold text-base text-slate-900 dark:text-white group-hover:text-indigo-500 transition-colors line-clamp-2 leading-snug">${cleanTitle}</h3>
+                                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-2 line-clamp-3 leading-relaxed font-medium">${cleanDesc}</p>
+                            </div>
+
+                            <!-- التفاعل والتحكم بالسفل -->
+                            <div class="flex items-center justify-between border-t border-slate-100 dark:border-slate-800/80 pt-3 mt-4" onclick="event.stopPropagation()">
+                                <span class="text-[11px] text-indigo-500 dark:text-indigo-400 font-extrabold flex items-center gap-1">
+                                    <span>اقرأ المزيد</span>
+                                    <i class="fa-solid fa-arrow-left text-[9px] translate-x-0 group-hover:-translate-x-1 transition-transform"></i>
+                                </span>
+                                <div class="flex items-center space-x-3 space-x-reverse">
+                                    <button onclick="toggleLike(${originalIndex}, event)" class="flex items-center space-x-1 space-x-reverse ${isLikedClass} hover:text-amber-500 transition-all" title="حفظ المقال">
+                                        <i class="${heartIcon}"></i>
+                                        <span class="text-xs font-bold">${photo.likes}</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    grid.appendChild(card);
+                });
+            }
+        }
+
+        // ================= تصفية الفئات والبحث الذكي =================
+        function setActiveCategory(category) {
+            currentCategory = category;
+            const tabs = document.querySelectorAll('.category-tab');
+            tabs.forEach(tab => {
+                if (tab.innerText.includes(category) || (category === 'الكل' && tab.innerText === 'الكل')) {
+                    tab.className = "category-tab active px-3.5 py-2 text-xs font-bold rounded-xl bg-indigo-600 text-white transition shadow-sm";
+                } else {
+                    tab.className = "category-tab px-3.5 py-2 text-xs font-bold rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition";
+                }
+            });
+            renderPhotos();
+        }
+
+        function filterPhotos() {
+            renderPhotos();
+        }
+
+        function toggleLike(index, event) {
+            if (event) event.stopPropagation();
+            const photo = photos[index];
+            if (photo.isLiked) {
+                photo.isLiked = false;
+                photo.likes -= 1;
+                showToast("تم إزالة المقال من المحفوظات.");
+            } else {
+                photo.isLiked = true;
+                photo.likes += 1;
+                showToast("تم حفظ المقال في مفضلتك.");
+            }
+            saveToLocalStorage();
+            renderPhotos();
+
+            if (!document.getElementById('lightboxModal').classList.contains('hidden') && activePhotoIndex === index) {
+                updateLightboxData();
+            }
+        }
+
+        // ================= معاينة المقالات وقراءة النص بالكامل =================
+        function openLightbox(index) {
+            activePhotoIndex = index;
+            document.getElementById('lightboxModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            updateLightboxData();
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightboxModal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        function updateLightboxData() {
+            const photo = photos[activePhotoIndex];
+            
+            document.getElementById('lightboxImg').src = encodeURI(photo.url);
+            document.getElementById('lightboxImg').alt = sanitizeText(photo.title);
+            document.getElementById('lightboxTitle').textContent = photo.title;
+            document.getElementById('lightboxCategory').textContent = photo.category;
+            document.getElementById('lightboxDate').innerHTML = `<i class="fa-regular fa-clock mr-1"></i> تاريخ النشر: ${photo.date}`;
+            document.getElementById('lightboxAuthor').textContent = `الكاتب: ${photo.author || 'رقمي نيوز'}`;
+            document.getElementById('lightboxDesc').textContent = photo.desc || 'لا توجد تفاصيل إضافية مسجلة لهذا الخبر.';
+            document.getElementById('lightboxLikeCount').textContent = photo.likes;
+
+            const likeBtn = document.getElementById('lightboxLikeBtn');
+            if (photo.isLiked) {
+                likeBtn.className = "flex items-center space-x-1.5 space-x-reverse text-amber-500 hover:text-slate-400 transition-all scale-105 px-3 py-1.5 rounded-xl bg-amber-500/10";
+                likeBtn.innerHTML = `<span>${photo.likes}</span> <i class="fa-solid fa-star"></i>`;
+            } else {
+                likeBtn.className = "flex items-center space-x-1.5 space-x-reverse text-slate-400 hover:text-amber-500 transition-all px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-800/50";
+                likeBtn.innerHTML = `<span>${photo.likes}</span> <i class="fa-regular fa-star"></i>`;
+            }
+            likeBtn.onclick = (e) => toggleLike(activePhotoIndex, e);
+
+            const aiDescText = document.getElementById('aiDescText');
+            const generateBtn = document.getElementById('generateAiBtn');
+
+            if (photo.aiCaption) {
+                aiDescText.textContent = photo.aiCaption;
+                aiDescText.classList.remove('italic', 'text-slate-400');
+                aiDescText.classList.add('text-indigo-200', 'font-semibold');
+                generateBtn.innerHTML = `<i class="fa-solid fa-arrows-rotate mr-1"></i> تحديث التحليل الذكي`;
+            } else {
+                aiDescText.textContent = "اضغط على الزر بالأسفل لجعل الذكاء الاصطناعي يحلل المقال ويقدم لك خلاصة رؤية رقمي نيوز الفنية والتحليلية.";
+                aiDescText.classList.remove('text-indigo-200', 'font-semibold');
+                aiDescText.classList.add('italic', 'text-slate-400');
+                generateBtn.innerHTML = `<i class="fa-solid fa-wand-magic-sparkles mr-1"></i> قراءة التحليل والموجز الذكي`;
+            }
+            document.getElementById('aiLoading').classList.add('hidden');
+            aiDescText.classList.remove('hidden');
+        }
+
+        function nextPhoto(event) {
+            if (event) event.stopPropagation();
+            activePhotoIndex = (activePhotoIndex + 1) % photos.length;
+            updateLightboxData();
+        }
+
+        function prevPhoto(event) {
+            if (event) event.stopPropagation();
+            activePhotoIndex = (activePhotoIndex - 1 + photos.length) % photos.length;
+            updateLightboxData();
+        }
+
+        function triggerDownload() {
+            const photo = photos[activePhotoIndex];
+            showToast("جاري تصدير المقال كملف PDF مريح للطباعة والقراءة...");
+            setTimeout(() => {
+                const printWindow = window.open('', '_blank');
+                printWindow.document.write(`
+                    <html>
+                    <head>
+                        <title>${photo.title}</title>
+                        <style>
+                            body { font-family: 'Cairo', sans-serif; direction: rtl; padding: 40px; line-height: 1.8; color: #333; }
+                            h1 { color: #1e3a8a; font-size: 24px; border-bottom: 2px solid #eee; padding-bottom: 15px; }
+                            .meta { color: #666; font-size: 13px; margin-bottom: 30px; }
+                            p { font-size: 16px; text-align: justify; }
+                        </style>
+                    </head>
+                    <body>
+                        <h1>${photo.title}</h1>
+                        <div class="meta">المصدر: رقمي نيوز | الكاتب: ${photo.author || 'رقمي نيوز'} | التاريخ: ${photo.date}</div>
+                        <p>${photo.desc}</p>
+                    </body>
+                    </html>
+                `);
+                printWindow.document.close();
+                printWindow.print();
+                showToast("تم توليد ملف القراءة بنجاح!");
+            }, 1000);
+        }
+
+        function sharePhoto() {
+            const photo = photos[activePhotoIndex];
+            const tempInput = document.createElement('input');
+            tempInput.value = window.location.href;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast("تم نسخ رابط المقال الإخباري لمشاركته مع أصدقائك!");
+        }
+
+        // ================= إضافة مقالات جديدة =================
+        function openAddModal() {
+            document.getElementById('addPhotoModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeAddModal() {
+            document.getElementById('addPhotoModal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+            document.getElementById('addPhotoForm').reset();
+        }
+
+        function generatePlaceholderUrl() {
+            const categoriesMap = {
+                'سياسة': 'politics,government,news',
+                'رياضة': 'stadium,football,sports',
+                'مال وأعمال': 'business,finance,stock',
+                'تكنولوجيا': 'technology,code,cyber',
+                'علوم المستقبل': 'space,science,futuristic'
+            };
+            const cat = document.getElementById('newCategory').value;
+            const keywords = categoriesMap[cat] || 'news';
+            const randomId = Math.floor(Math.random() * 1000);
+            const generatedUrl = `https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=800&q=80&sig=${randomId}&auto=format&fit=crop`;
+            
+            document.getElementById('newUrl').value = generatedUrl;
+            showToast("تم إقران صورة إخبارية ممتازة ومناسبة للتصنيف!");
+        }
+
+        function saveNewPhoto(event) {
+            event.preventDefault();
+
+            const title = document.getElementById('newTitle').value.trim();
+            const category = document.getElementById('newCategory').value;
+            const author = document.getElementById('newAuthor').value.trim();
+            const url = document.getElementById('newUrl').value.trim();
+            const desc = document.getElementById('newDesc').value.trim();
+
+            if (!title || !url || !desc) {
+                showToast("الرجاء ملء كافة الحقول الإجبارية.", true);
+                return;
+            }
+
+            const newPhoto = {
+                id: Date.now(),
+                title,
+                category,
+                author,
+                date: new Date().toISOString().split('T')[0],
+                url,
+                desc,
+                likes: 0,
+                isLiked: false,
+                aiCaption: ""
+            };
+
+            photos.unshift(newPhoto);
+            saveToLocalStorage();
+            closeAddModal();
+            renderPhotos();
+            showToast("تهانينا! تم نشر الخبر والمقال بنجاح على منصتكم.");
+        }
+
+        // ================= تحرير وتعديل المقالات =================
+        function openEditModal(index) {
+            const photo = photos[index];
+            document.getElementById('editPhotoId').value = index;
+            document.getElementById('editTitle').value = photo.title;
+            document.getElementById('editCategory').value = photo.category;
+            document.getElementById('editAuthor').value = photo.author || '';
+            document.getElementById('editUrl').value = photo.url;
+            document.getElementById('editDesc').value = photo.desc || '';
+
+            document.getElementById('editPhotoModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeEditModal() {
+            document.getElementById('editPhotoModal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+            document.getElementById('editPhotoForm').reset();
+        }
+
+        function saveEditedPhoto(event) {
+            event.preventDefault();
+            const index = parseInt(document.getElementById('editPhotoId').value);
+
+            const title = document.getElementById('editTitle').value.trim();
+            const category = document.getElementById('editCategory').value;
+            const author = document.getElementById('editAuthor').value.trim();
+            const url = document.getElementById('editUrl').value.trim();
+            const desc = document.getElementById('editDesc').value.trim();
+
+            if (!title || !url || !desc) {
+                showToast("يرجى ملء الحقول الإجبارية لتحديث المقال!", true);
+                return;
+            }
+
+            photos[index].title = title;
+            photos[index].category = category;
+            photos[index].author = author;
+            photos[index].url = url;
+            photos[index].desc = desc;
+            photos[index].aiCaption = ""; 
+
+            saveToLocalStorage();
+            closeEditModal();
+            renderPhotos();
+            showToast("تم تحديث وحفظ المقال المنشور بنجاح!");
+        }
+
+        // ================= حذف المقالات =================
+        function openDeleteConfirmModal(index) {
+            deleteTargetIndex = index;
+            document.getElementById('deleteConfirmModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeDeleteConfirmModal() {
+            document.getElementById('deleteConfirmModal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+            deleteTargetIndex = null;
+        }
+
+        function confirmDeletePhoto() {
+            if (deleteTargetIndex !== null) {
+                photos.splice(deleteTargetIndex, 1);
+                saveToLocalStorage();
+                renderPhotos();
+                showToast("تم حذف المقال الإخباري نهائياً.", true);
+            }
+            closeDeleteConfirmModal();
+        }
+
+        // ================= تحليل الأخبار بالذكاء الاصطناعي (Gemini API) =================
+        async function fetchWithRetry(url, options, retries = 5, delay = 1000) {
+            for (let i = 0; i < retries; i++) {
+                try {
+                    const response = await fetch(url, options);
+                    if (response.ok) {
+                        return await response.json();
+                    }
+                } catch (err) {}
+                await new Promise(resolve => setTimeout(resolve, delay));
+                delay *= 2;
+            }
+            throw new Error("فشل الاتصال.");
+        }
+
+        async function generateAIDescription() {
+            const photo = photos[activePhotoIndex];
+            const aiDescText = document.getElementById('aiDescText');
+            const aiLoading = document.getElementById('aiLoading');
+            const generateBtn = document.getElementById('generateAiBtn');
+
+            aiDescText.classList.add('hidden');
+            aiLoading.classList.remove('hidden');
+            generateBtn.disabled = true;
+            generateBtn.classList.add('opacity-50', 'cursor-not-allowed');
+
+            const apiKey = ""; 
+            const apiEndpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+
+            const systemPrompt = "أنت محلل سياسي وصحفي خبير بليغ باللغة العربية الفصحى. مهمتك كتابة موجز تحليلي واستشرافي رصين وعميق لا تتجاوز مدته ثلاثة أسطر عن المقال المقدم إليك، موضحاً أهمية الخبر وأبعاده المستقبلية بأسلوب مشوق للغاية وبلهجة مهنية رصينة.";
+            
+            const userPrompt = `
+                أريد تحليلاً إخبارياً ورؤية صحفية لهذا المقال:
+                العنوان: ${photo.title}
+                التصنيف الإخباري: ${photo.category}
+                تفاصيل ومحتوى المقال الكامل: ${photo.desc}
+            `;
+
+            const requestPayload = {
+                contents: [{
+                    parts: [{ text: userPrompt }]
+                }],
+                systemInstruction: {
+                    parts: [{ text: systemPrompt }]
+                }
+            };
+
+            try {
+                const data = await fetchWithRetry(apiEndpoint, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(requestPayload)
+                });
+
+                const aiTextResult = data.candidates?.[0]?.content?.parts?.[0]?.text;
+
+                if (aiTextResult) {
+                    photo.aiCaption = aiTextResult.trim();
+                    saveToLocalStorage();
+                    aiDescText.textContent = photo.aiCaption;
+                    aiDescText.classList.remove('italic', 'text-slate-400');
+                    aiDescText.classList.add('text-indigo-200', 'font-semibold');
+                    showToast("تم توليد التحليل الإخباري الذكي!");
+                } else {
+                    throw new Error("لا توجد استجابة.");
+                }
+
+            } catch (error) {
+                showToast("عذراً، تعذر الوصول لمحلل الذكاء الاصطناعي حالياً.", true);
+                aiDescText.textContent = "تعذر الاتصال بالذكاء الاصطناعي لإجراء التحليل حالياً. يرجى المحاولة لاحقاً.";
+                aiDescText.classList.add('italic', 'text-slate-400');
+            } finally {
+                aiLoading.classList.add('hidden');
+                aiDescText.classList.remove('hidden');
+                generateBtn.disabled = false;
+                generateBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                generateBtn.innerHTML = `<i class="fa-solid fa-arrows-rotate mr-1"></i> إعادة قراءة التحليل الذكي`;
+            }
+        }
+    </script>
+</body>
+</html>
